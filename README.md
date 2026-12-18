@@ -1,13 +1,13 @@
 # ShipReady
 
-**A reusable quality-assurance skill for AI coding agents.**
+**A reusable quality-assurance skill and installer for AI coding agents.**
 
-ShipReady tells an AI coding agent what to do *after it writes code*: verify the real behavior, test the end-to-end flow, inspect the UI/UX, simulate customer journeys, fix issues, and report honestly what was and was not verified.
+ShipReady tells an AI coding agent what to do *after it writes code*: verify real behavior, test end-to-end flows, inspect UI/UX, simulate customer journeys, fix issues, and report honestly what was and was not verified.
 
 > **Core principle:** Do not ship code. Ship verified experiences.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-2.0.0-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.1.0-informational.svg)](CHANGELOG.md)
 
 ## Why ShipReady?
 
@@ -24,28 +24,41 @@ AI-generated code can compile and still fail in real use. A button can show a fa
 - Fix issues, rerun tests, and check for regressions.
 - Produce an honest completion report with a clear verification status.
 
-## Choose your download
+## Install ShipReady
 
-| Package | What you get | Best for |
-|---|---|---|
-| **Complete Package** | Skill plus platform-specific project rules and native skill copies | Ready-to-copy setup |
-| **Core Skill** | One portable `SKILL.md` file | Custom agent configuration |
+**Global installation is the default.** It makes ShipReady reusable across projects for agents that support a shared or user-level skill directory. Project-level installation is available when you want the skill limited to one repository.
 
-### Downloads
+### Option 1: Universal AI installer prompt
 
-- **Complete Package:** [Download latest release ZIP](https://github.com/chiagsapara405-source/ShipReady/releases/latest/download/ShipReady-Complete-Package.zip)
-- **Core Skill:** [Download latest release ZIP](https://github.com/chiagsapara405-source/ShipReady/releases/latest/download/ShipReady-Core-Skill.zip)
-- Browse the [complete package source](packages/complete/), [core package](packages/core/), or [canonical skill](skills/shipready/SKILL.md).
+Open [install/UNIVERSAL_INSTALL_PROMPT.md](install/UNIVERSAL_INSTALL_PROMPT.md), copy the prompt, and paste it into your AI coding agent. The agent detects its environment, selects a documented installation location, installs ShipReady, and verifies discovery.
 
-The ZIP assets are attached automatically when a version tag (for example, `v2.0.0`) is pushed. To build locally:
+This requires the agent to have filesystem and network access. It must distinguish local installation from temporary cloud workspace installation.
+
+### Option 2: Python installer
+
+Requires Python 3.9+ and network access. Uses only the Python standard library.
+
+Global (default):
 
 ```bash
-python scripts/build_packages.py
+python scripts/install_shipready.py
 ```
 
-## Quick start
+Project-level (optional):
 
-### Skills CLI (third-party installer)
+```bash
+python scripts/install_shipready.py --scope project
+```
+
+Preview without writing:
+
+```bash
+python scripts/install_shipready.py --dry-run
+```
+
+See [installation details](docs/installation.md) and [installer documentation](install/README.md).
+
+### Option 3: Skills CLI (third-party)
 
 From your project directory:
 
@@ -53,19 +66,25 @@ From your project directory:
 npx skills add chiagsapara405-source/ShipReady
 ```
 
-Choose the ShipReady skill and target agent(s) if prompted. Supported agents and installer behavior may change; this is a community tool, not an official installer for every agent.
+Choose ShipReady and target agent(s) if prompted. This is a community installer, not an official installer for every agent.
 
-### Manual installation
+## Packages and downloads
 
-1. Download or clone this repository.
-2. Copy the skill folder into the skill directory supported by your agent.
-3. Add the short trigger from the relevant project instruction file in `packages/complete/`.
-4. Start a fresh agent session and ask it to confirm that it discovered ShipReady.
+| Package | What you get | Best for |
+|---|---|---|
+| **Complete Package** | Skill plus platform-specific project rules and native skill copies | Ready-to-copy setup |
+| **Core Skill** | One portable SKILL.md file | Custom agent configuration |
+| **Installer Package** | Universal prompt, Python installer, and installation guide | Reusable installation |
 
-Examples:
-- Codex: `.agents/skills/shipready/SKILL.md` + `AGENTS.md`
-- Claude Code: `.claude/skills/shipready/SKILL.md` + `CLAUDE.md`
-- Gemini CLI: `.gemini/skills/shipready/SKILL.md` + `GEMINI.md`
+- [Complete Package ZIP](https://github.com/chiagsapara405-source/ShipReady/releases/latest/download/ShipReady-Complete-Package.zip)
+- [Core Skill ZIP](https://github.com/chiagsapara405-source/ShipReady/releases/latest/download/ShipReady-Core-Skill.zip)
+- [Installer Package ZIP](https://github.com/chiagsapara405-source/ShipReady/releases/latest/download/ShipReady-Installer-Package.zip)
+
+Release ZIPs are generated when a version tag is published. To build locally:
+
+```bash
+python scripts/build_packages.py
+```
 
 ## Platform support
 
@@ -81,9 +100,9 @@ The complete package includes setup files for:
 | Gemini CLI | `.gemini/skills/shipready/` | `GEMINI.md` |
 | Replit Agent | `.agents/skills/shipready/` | `replit.md` |
 | GitHub Copilot | `.github/skills/shipready/` | `.github/copilot-instructions.md` |
-| Other agents | `skills/shipready/` source copy | Add trigger to documented project instructions |
+| Other agents | `skills/shipready/` source copy | Follow documented skill discovery |
 
-**Compatibility note:** skill discovery and rule loading differ by product, client, and version. Included files are platform-specific starting points, not a guarantee that every client automatically loads every path. Verify discovery after installation. See [installation details](docs/installation.md) and [configuration](docs/configuration.md).
+**Compatibility note:** skill discovery and rule loading differ by product, client, and version. Included files are platform-specific starting points, not a guarantee that every client automatically loads every path. Verify discovery after installation.
 
 ## How to use
 
@@ -103,12 +122,6 @@ Run ShipReady on this project in audit-only mode. Do not modify files.
 Report findings, severity, reproduction steps, and recommended fixes.
 ```
 
-## Configure it for your project
-
-Add actual build/test/lint commands, browser automation setup, safe test database instructions, roles and permissions, responsive breakpoints, accessibility requirements, and commands that need approval to your project instruction file.
-
-Never store credentials, passwords, API keys, or production data in skill or instruction files.
-
 ## Verification statuses
 
 - **VERIFIED** — applicable risk-appropriate checks were executed and passed; no known P0/P1 issues remain.
@@ -122,17 +135,12 @@ A passing build is not proof that a feature works. ShipReady cannot create brows
 
 ```text
 ShipReady/
-├── README.md
-├── LICENSE
-├── CONTRIBUTING.md
-├── SECURITY.md
-├── CHANGELOG.md
-├── skills/shipready/SKILL.md
-├── packages/
-│   ├── core/
-│   └── complete/
+├── install/                 # Universal installer prompt and guide
+├── scripts/                 # Installer and package builder
+├── skills/shipready/        # Canonical QA skill
+├── packages/                # Core and complete agent packages
 ├── docs/
-└── scripts/build_packages.py
+└── README.md
 ```
 
 ## Contributing
