@@ -1,0 +1,36 @@
+name: Validate ShipReady
+
+on:
+  push:
+    branches:
+      - main
+      - feature/**
+    paths:
+      - "scripts/**"
+      - "install/**"
+      - "docs/installation.md"
+      - "packages/**"
+      - ".github/workflows/ci.yml"
+  pull_request:
+    paths:
+      - "scripts/**"
+      - "install/**"
+      - "docs/installation.md"
+      - "packages/**"
+      - ".github/workflows/ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Compile Python scripts
+        run: python -m py_compile scripts/install_shipready.py scripts/build_packages.py
+      - name: Build and validate ZIP packages
+        run: python scripts/build_packages.py
