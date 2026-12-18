@@ -13,7 +13,7 @@ import sys
 import tempfile
 import urllib.request
 import zipfile
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 ARCHIVE_URL = "https://github.com/chiagsapara405-source/ShipReady/archive/refs/heads/main.zip"
 SKILL_PATH = Path("skills") / "shipready"
@@ -50,6 +50,10 @@ def download_repository(temp_dir: Path) -> Path:
         bad_file = archive.testzip()
         if bad_file:
             raise RuntimeError(f"Archive integrity check failed at {bad_file}")
+        for member in archive.infolist():
+            member_path = PurePosixPath(member.filename)
+            if member_path.is_absolute() or ".." in member_path.parts:
+                raise RuntimeError(f"Unsafe archive path rejected: {member.filename}")
         archive.extractall(extracted)
 
     roots = [item for item in extracted.iterdir() if item.is_dir()]
