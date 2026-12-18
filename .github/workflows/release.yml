@@ -27,3 +27,4 @@ jobs:
           files: |
             dist/ShipReady-Complete-Package.zip
             dist/ShipReady-Core-Skill.zip
+            dist/ShipReady-Installer-Package.zip
